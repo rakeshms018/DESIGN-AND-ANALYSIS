@@ -1,46 +1,61 @@
 #include <iostream>
-#include <vector>
+using namespace std;
 
-// Merge two sorted subarrays
-void merge(std::vector<double>& arr, int left, int mid, int right) {
-    int n1 = mid - left + 1;
-    int n2 = right - mid;
-    std::vector<double> L(n1), R(n2);
+void merge(int arr[], int left, int mid, int right) {
+    int i = left;
+    int j = mid + 1;
+    int k = 0;
 
-    for (int i = 0; i < n1; ++i)
-        L[i] = arr[left + i];
-    for (int j = 0; j < n2; ++j)
-        R[j] = arr[mid + 1 + j];
+    int temp[right - left + 1];
 
-    int i = 0, j = 0, k = left;
-    while (i < n1 && j < n2) {
-        if (L[i] <= R[j]) {
-            arr[k++] = L[i++];
+    while (i <= mid && j <= right) {
+        if (arr[i] <= arr[j]) {
+            temp[k] = arr[i];
+            i++;
         } else {
-            arr[k++] = R[j++];
+            temp[k] = arr[j];
+            j++;
         }
+        k++;
     }
-    while (i < n1) arr[k++] = L[i++];
-    while (j < n2) arr[k++] = R[j++];
+
+    while (i <= mid) {
+        temp[k] = arr[i];
+        i++;
+        k++;
+    }
+
+    while (j <= right) {
+        temp[k] = arr[j];
+        j++;
+        k++;
+    }
+
+    for (int p = 0; p < k; p++) {
+        arr[left + p] = temp[p];
+    }
 }
 
-// MergeSort function
-void mergesort(std::vector<double>& arr, int left, int right) {
+void mergeSort(int arr[], int left, int right) {
     if (left < right) {
-        int mid = left + (right - left) / 2;
-        mergesort(arr, left, mid);
-        mergesort(arr, mid + 1, right);
+        int mid = (left + right) / 2;
+
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+
         merge(arr, left, mid, right);
     }
 }
 
 int main() {
-    std::vector<double> arr = {0.35, 0.1, 0.2, 0.2, 0.15};
-    mergesort(arr, 0, arr.size() - 1);
+    int arr[] = {8,3,5,4,7,6,1,2};
+    int n = 8;
 
-    std::cout << "Sorted array: ";
-    for (double num : arr)
-        std::cout << num << " ";
-    std::cout << std::endl;
+    mergeSort(arr, 0, n - 1);
+
+    cout << "Sorted array: ";
+    for (int i = 0; i < n; i++)
+        cout << arr[i] << " ";
+
     return 0;
 }
